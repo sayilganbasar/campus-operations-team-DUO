@@ -84,3 +84,28 @@
 - **Expected Result:** Simülasyon adımı `0` değerine döner; Durak A (`6 dk`, `Müsait`), Durak B (`2 dk`, `Yoğun`) ve Durak C (`10 dk`, `Dolu`) ilk değerlerine geri yüklenir. Sayfa yenilendiğinde de sıfırlanmış başlangıç verileri görünür.
 - **Actual Result:** Sıfırlama sonrası adım sayacı `0` oldu, tüm duraklar ilk değerlerine döndü ve sayfa yenilendiğinde başlangıç durumunun korunduğu görüldü.
 - **Status:** PASS
+---
+
+### TC-07: Çift Yönlü Sensör Takibi – 0 Biniş / %50 İniş Senaryosu (v1.1 Refactoring)
+- **Test ID:** TC-07
+- **Requirement / Defect ID:** REQ-03, DEF-01
+- **Preconditions:** `mvp/index.html` başlangıç durumunda açıktır ve Durak C `38/40` (`Dolu`) durumundadır.
+- **Test Steps:**
+  1. Durak C dijital tabelasının altındaki **"Test: 0 Biniş / %50 İniş Simüle Et"** butonuna tıklayın.
+  2. Tabela üzerindeki doluluk etiketini ve alt telemetri günlüğünü kontrol edin.
+- **Expected Result:** Akbil binişi `0`, kapı sensörü inişi `-19` olarak işlenir; yolcu sayısı `19/40` (`%48`) olur ve tabela etiketi otomatik olarak **Müsait** durumuna döner.
+- **Actual Result:** Sıfır biniş ve -19 sensör inişi sonrası doluluk %48'e düştü, tabela rozeti "Dolu" durumundan "Müsait" durumuna güncellendi ve telemetri günlüğüne kaydedildi.
+- **Status:** PASS
+
+---
+
+### TC-08: Kapasite ve Negatif Yolcu Sınır Koruması (Boundary Guard)
+- **Test ID:** TC-08
+- **Requirement / Defect ID:** DEF-03
+- **Preconditions:** `mvp/index.html` tarayıcıda açıktır.
+- **Test Steps:**
+  1. Yolcu sayısını `0` seviyesine indirip **"-1 Sensör (İniş)"** butonuna tıklayın.
+  2. Yolcu sayısını `40` kapasitesine çıkarıp **"+1 Akbil (Biniş)"** butonuna tıklayın.
+- **Expected Result:** Negatif yolcu (`-1`) veya kapasite aşımı (`41/40`) oluşmaz; telemetri günlüğünde kırmızı `[Sınır Koruması]` uyarısı gösterilir.
+- **Actual Result:** Alt ve üst sınır değerlerinde taşma engellendi; telemetri günlüğünde kırmızı `[Sınır Koruması]` uyarı mesajları doğrulandı.
+- **Status:** PASS
