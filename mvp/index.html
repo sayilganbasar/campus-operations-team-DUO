@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campus Operations – Ring Bilgi Paneli (MVP)</title>
+  <title>Campus Operations – Akıllı Durak Tabelası & Ring Takip (v1.1)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,21 +12,25 @@
   </div>
 
   <header class="app-header">
-    <div class="container">
-      <h1>Campus Operations – Ring Bilgi Paneli</h1>
-      <p class="subtitle">
-        Kampüs içi ring seferleri için tahmini varış süresi (ETA) ve doluluk simülasyonu (Demo Data)
-      </p>
+    <div class="container header-flex">
+      <div>
+        <div class="version-pill">v1.1 · Akbil + Kapı Sensörü Telemetri Güncellemesi</div>
+        <h1>Campus Operations – Akıllı Durak Tabelası</h1>
+        <p class="subtitle">
+          Çift yönlü yolcu sayım simülasyonu (Akbil Biniş + Sensör İniş) ile durak bazlı ETA ve doluluk paneli
+        </p>
+      </div>
     </div>
   </header>
 
   <main class="container">
+    <!-- Ana Simülasyon ve Edge-Case Kontrol Paneli -->
     <section class="controls-panel" aria-labelledby="controls-heading">
       <div class="controls-info">
-        <h2 id="controls-heading">Simülasyon Kontrolleri</h2>
+        <h2 id="controls-heading">Simülasyon &amp; Hata Ayıklama Kontrolleri</h2>
         <p class="step-indicator" aria-live="polite">
           Simülasyon Adımı: <strong id="step-count">0</strong>
-          <span class="badge-demo">Simulated Data</span>
+          <span class="badge-demo">Simulated Data · Çift Yönlü Sensör</span>
         </p>
       </div>
 
@@ -34,27 +38,42 @@
         <button type="button" id="btn-advance" class="btn btn-primary">
           Simülasyonu 1 Adım İlerlet (+2 dk)
         </button>
+        <button type="button" id="btn-half-exit" class="btn btn-warning">
+          Edge-Case Testi: 0 Biniş / Yarısı İnsin
+        </button>
         <button type="button" id="btn-reset" class="btn btn-secondary">
           Başlangıç Durumuna Sıfırla
         </button>
       </div>
     </section>
 
+    <!-- Dijital Durak Tabelaları -->
     <section aria-labelledby="stops-heading">
       <div class="section-header">
-        <h2 id="stops-heading">Örnek Kampüs Durakları</h2>
+        <h2 id="stops-heading">Dijital Durak Tabelaları (Smart Totems)</h2>
         <span class="legend">Kapasite Eşikleri: Müsait (&lt;%50) · Yoğun (%50–%85) · Dolu (&gt;%85)</span>
       </div>
 
-      <div id="stops-grid" class="stops-grid" aria-live="polite">
-        <!-- Durak kartları app.js tarafından dinamik oluşturulur -->
+      <div id="stops-grid" class="totems-grid" aria-live="polite">
+        <!-- Dijital durak tabelaları app.js tarafından oluşturulur -->
       </div>
+    </section>
+
+    <!-- Hata Ayıklama ve Telemetri Günlüğü -->
+    <section class="telemetry-panel" aria-labelledby="log-heading">
+      <div class="telemetry-header">
+        <h2 id="log-heading">Canlı Akbil &amp; Kapı Sensörü Telemetri Günlüğü</h2>
+        <span class="telemetry-tag">Boundary &amp; Defect Monitor</span>
+      </div>
+      <ul id="telemetry-log" class="telemetry-list" aria-live="polite">
+        <!-- Telemetri ve sınır koruma kayıtları -->
+      </ul>
     </section>
   </main>
 
   <footer class="app-footer">
     <div class="container">
-      <p>Team DUO · Yazılım Geliştirme Süreçleri MVP Prototipi · Tüm veriler kurgusal/simülasyon amaçlıdır.</p>
+      <p>Team DUO · Yazılım Geliştirme Süreçleri MVP v1.1 · Tüm Akbil, sensör ve sefer verileri simülasyondur.</p>
     </div>
   </footer>
 
